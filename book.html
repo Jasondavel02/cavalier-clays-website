@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Visit — Cavalier Clays</title>
+<meta name="description" content="Request a time on the course at Cavalier Clays. Open shoots Thursdays and Sundays, or book an appointment.">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/styles.css">
+<style>body{margin:0;background:var(--color-bg)}</style>
+</head>
+<body>
+
+<nav class="nav" style="position:fixed;top:0;left:0;right:0;z-index:50;padding-inline:clamp(20px,5vw,72px);padding-block:14px;background:var(--color-bg);border-bottom:2px solid var(--color-divider);transition:padding .2s ease,box-shadow .2s ease">
+  <a class="nav-brand" href="index.html"><img src="images/logo.png" alt="Cavalier Clays" style="height:64px;width:auto;display:block;transition:height .2s ease"></a>
+  <div class="nav-links">
+    <a href="index.html#course">The course</a>
+    <a href="index.html#first-visit">First visit</a>
+    <a href="groups.html">Lessons &amp; groups</a>
+    <a href="events.html">Events</a>
+    <a href="index.html#visit">Visit</a>
+  </div>
+  <a class="nav-phone" href="tel:+18046407191">(804) 640-7191</a>
+  <a class="btn btn-primary" href="book.html" aria-current="page" style="white-space:nowrap;flex-shrink:0;text-decoration:none">Book a visit</a>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+<div style="height:94px" aria-hidden="true"></div>
+
+<section style="border-bottom:2px solid var(--color-divider)">
+  <div style="max-width:1200px;margin:0 auto;padding:72px clamp(20px,5vw,72px) 56px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+    <span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700);display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;background:var(--color-accent)"></span>Book a visit</span>
+    <h1 style="font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-0.03em;margin:0;max-width:14ch">Request a time on the course.</h1>
+    <p style="margin:0;font-size:18px;line-height:1.6;color:var(--color-neutral-800);max-width:56ch">Send this form and it goes straight to our inbox. We'll confirm by email or phone, usually within a day. Coming to an open shoot? You don't need to book. Just show up.</p>
+  </div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+  <div style="padding:56px clamp(20px,5vw,72px) 72px;border-right:2px solid var(--color-divider)">
+
+    <form id="book-form" style="display:flex;flex-direction:column;gap:32px">
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h2 style="font-size:24px;margin:0;display:flex;gap:14px"><span style="color:var(--color-accent)">01</span>When</h2>
+        <div id="quick-picks" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+          <div class="field"><label for="bk-date">Date</label><input class="input" id="bk-date" type="date"></div>
+          <div class="field"><label id="bk-slot-label">Time</label>
+            <div class="seg" role="radiogroup" aria-labelledby="bk-slot-label">
+              <label class="seg-opt"><input type="radio" name="slot" value="Open shoot" checked>Open shoot</label>
+              <label class="seg-opt"><input type="radio" name="slot" value="By appointment">By appointment</label>
+            </div>
+          </div>
+        </div>
+        <p id="slot-hint" style="margin:0;font-size:14px;color:var(--color-neutral-700)">Open shoots: Thursdays 3pm to sunset, Sundays 11:30am to 3pm.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;padding-top:28px;border-top:2px solid var(--color-divider)">
+        <h2 style="font-size:24px;margin:0;display:flex;gap:14px"><span style="color:var(--color-accent)">02</span>Your group</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;align-items:end">
+          <div class="field"><label>Shooters</label>
+            <div style="display:flex;align-items:center;border:2px solid var(--color-divider);align-self:flex-start">
+              <button type="button" class="btn btn-ghost btn-icon" id="bk-dec" aria-label="Fewer shooters" style="border:0;min-width:48px;min-height:44px">−</button>
+              <span id="bk-shooters" style="min-width:56px;text-align:center;font-size:20px;font-weight:700;font-feature-settings:'tnum' 1">2</span>
+              <button type="button" class="btn btn-ghost btn-icon" id="bk-inc" aria-label="More shooters" style="border:0;min-width:48px;min-height:44px">+</button>
+            </div>
+          </div>
+          <div class="field"><label id="bk-exp-label">Experience</label>
+            <div class="seg" role="radiogroup" aria-labelledby="bk-exp-label">
+              <label class="seg-opt"><input type="radio" name="exp" value="First time" checked>First time</label>
+              <label class="seg-opt"><input type="radio" name="exp" value="Some">Some</label>
+              <label class="seg-opt"><input type="radio" name="exp" value="Regular">Regular</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;padding-top:28px;border-top:2px solid var(--color-divider)">
+        <h2 style="font-size:24px;margin:0;display:flex;gap:14px"><span style="color:var(--color-accent)">03</span>Contact</h2>
+        <div class="field"><label for="bk-name">Name</label><input class="input" id="bk-name" placeholder="First and last name"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+          <div class="field"><label for="bk-email">Email</label><input class="input" id="bk-email" type="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="bk-phone">Phone</label><input class="input" id="bk-phone" type="tel" placeholder="(804) 555-0123"></div>
+        </div>
+        <div class="field"><label for="bk-notes">Anything we should know?</label><textarea class="input" id="bk-notes" rows="3" placeholder="Need a loaner gun, celebrating something, a lefty…"></textarea></div>
+      </div>
+
+      <p id="bk-error" role="alert" hidden style="margin:0;padding:12px 16px;border:2px solid var(--color-accent);color:var(--color-accent-800);font-size:15px"></p>
+      <button type="submit" class="btn btn-primary btn-block" style="justify-content:flex-start;text-align:left;min-height:52px;font-size:17px">Send request →</button>
+      <p style="margin:-16px 0 0;font-size:13px;color:var(--color-neutral-700)">Opens your email app with the request filled in, addressed to cavalierclays@gmail.com.</p>
+    </form>
+
+    <div id="book-confirm" hidden style="display:flex;flex-direction:column;gap:20px">
+      <span style="width:48px;height:48px;background:var(--color-accent);display:grid;place-items:center;color:var(--color-bg);font-size:26px;font-weight:700">✓</span>
+      <h2 style="font-size:40px;line-height:1.05;letter-spacing:-0.02em;margin:0">Request ready to send.</h2>
+      <p style="margin:0;font-size:17px;line-height:1.6;color:var(--color-neutral-800);max-width:48ch">Your email app should have opened with everything filled in. Hit send and we'll get back to you to confirm.</p>
+      <div id="book-summary" style="border-top:2px solid var(--color-divider)"></div>
+      <p style="margin:0;font-size:15px;color:var(--color-neutral-800)">Email app didn't open? Write to <a href="mailto:cavalierclays@gmail.com">cavalierclays@gmail.com</a> or call <a href="tel:+18046407191">(804) 640-7191</a>.</p>
+      <button type="button" class="btn btn-secondary" id="book-edit" style="align-self:flex-start;justify-content:flex-start;text-align:left">Edit request</button>
+    </div>
+  </div>
+
+  <aside style="padding:56px clamp(20px,5vw,72px) 72px;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Open shoots, no booking needed</span>
+      <div style="border-top:2px solid var(--color-divider)">
+        <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:2px solid var(--color-divider);font-size:17px"><span style="font-weight:700">Thursday</span><span>3:00pm – sunset</span></div>
+        <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:2px solid var(--color-divider);font-size:17px"><span style="font-weight:700">Sunday</span><span>11:30am – 3:00pm</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">What happens next</span>
+      <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.5">
+        <li style="display:grid;grid-template-columns:32px 1fr"><span style="font-weight:700;color:var(--color-accent)">1</span>We get your request by email.</li>
+        <li style="display:grid;grid-template-columns:32px 1fr"><span style="font-weight:700;color:var(--color-accent)">2</span>We confirm your time, or suggest another.</li>
+        <li style="display:grid;grid-template-columns:32px 1fr"><span style="font-weight:700;color:var(--color-accent)">3</span>Check in at the clubhouse and pay per round: $18 cash, plus $5 for non-members.</li>
+      </ol>
+    </div>
+    <div style="background:var(--color-neutral-100);padding:28px;display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:22px">Rather talk?</span>
+      <a href="tel:+18046407191" style="font-size:20px;font-weight:700">(804) 640-7191</a>
+      <a href="mailto:cavalierclays@gmail.com">cavalierclays@gmail.com</a>
+    </div>
+  </aside>
+</section>
+
+<footer style="border-top:2px solid var(--color-divider);background:var(--color-bg)">
+  <div style="max-width:1200px;margin:0 auto;padding:64px clamp(20px,5vw,72px) 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:48px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;align-items:start">
+      <img src="images/logo.png" alt="Cavalier Clays" style="height:120px;width:auto">
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6"><span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Find us</span><span>14151 Boondock Lane<br>Montpelier, VA 23192</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=14151+Boondock+Ln,+Montpelier,+VA+23192" target="_blank" rel="noopener">Get directions →</a></div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6"><span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Open shoots</span><span>Thu 3:00pm – sunset<br>Sun 11:30am – 3:00pm</span><span style="color:var(--color-neutral-700)">Other times by appointment</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6"><span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Contact</span><a href="tel:+18046407191">(804) 640-7191</a><a href="mailto:cavalierclays@gmail.com">cavalierclays@gmail.com</a><a href="https://www.facebook.com/profile.php?id=61594243824445" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:20px;border-top:2px solid var(--color-divider);font-size:13px;color:var(--color-neutral-700)"><span>A division of Cavalier Rifle &amp; Pistol Club, est. 1937</span><span>© 2026 Cavalier Clays</span></div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script>
+(function () {
+  function nextDow(dow) {
+    var d = new Date();
+    var add = ((dow - d.getDay()) + 7) % 7 || 7;
+    d.setDate(d.getDate() + add);
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return { iso: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()),
+      label: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) };
+  }
+  function fmt(iso) {
+    if (!iso) return '—';
+    var parts = iso.split('-').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  }
+
+  var form = document.getElementById('book-form');
+  var confirmEl = document.getElementById('book-confirm');
+  var dateEl = document.getElementById('bk-date');
+  var errorEl = document.getElementById('bk-error');
+  var shootersEl = document.getElementById('bk-shooters');
+  var shooters = 2;
+
+  var thu = nextDow(4), sun = nextDow(0);
+  var quickWrap = document.getElementById('quick-picks');
+  [thu, sun].forEach(function (d) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-secondary';
+    btn.style.cssText = 'justify-content:flex-start;text-align:left';
+    btn.textContent = 'Next open shoot · ' + d.label;
+    btn.addEventListener('click', function () {
+      dateEl.value = d.iso;
+      document.querySelector('input[name="slot"][value="Open shoot"]').checked = true;
+      updateSlotHint();
+      quickWrap.querySelectorAll('button').forEach(function (b) { b.className = 'btn btn-secondary'; b.style.cssText = 'justify-content:flex-start;text-align:left'; });
+      btn.className = 'btn btn-primary';
+      btn.style.cssText = 'justify-content:flex-start;text-align:left';
+      errorEl.hidden = true;
+    });
+    quickWrap.appendChild(btn);
+  });
+
+  function updateSlotHint() {
+    var slot = document.querySelector('input[name="slot"]:checked').value;
+    document.getElementById('slot-hint').textContent = slot === 'Open shoot'
+      ? 'Open shoots: Thursdays 3pm to sunset, Sundays 11:30am to 3pm.'
+      : 'Tell us a time that works in the notes and we’ll do our best to fit you in.';
+  }
+  document.querySelectorAll('input[name="slot"]').forEach(function (r) { r.addEventListener('change', updateSlotHint); });
+
+  document.getElementById('bk-dec').addEventListener('click', function () { shooters = Math.max(1, shooters - 1); shootersEl.textContent = shooters; });
+  document.getElementById('bk-inc').addEventListener('click', function () { shooters = Math.min(20, shooters + 1); shootersEl.textContent = shooters; });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var date = dateEl.value;
+    var name = document.getElementById('bk-name').value.trim();
+    var email = document.getElementById('bk-email').value.trim();
+    var phone = document.getElementById('bk-phone').value.trim();
+    var notes = document.getElementById('bk-notes').value.trim();
+    var slot = document.querySelector('input[name="slot"]:checked').value;
+    var exp = document.querySelector('input[name="exp"]:checked').value;
+
+    if (!date) { errorEl.textContent = 'Pick a date for your visit.'; errorEl.hidden = false; return; }
+    if (!name) { errorEl.textContent = 'Add your name so we know who’s coming.'; errorEl.hidden = false; return; }
+    if (!email && !phone) { errorEl.textContent = 'Add an email or phone number so we can confirm.'; errorEl.hidden = false; return; }
+    errorEl.hidden = true;
+
+    var summary = [
+      ['Date', fmt(date)], ['Time', slot], ['Shooters', String(shooters)],
+      ['Experience', exp], ['Name', name], ['Contact', [email, phone].filter(Boolean).join(' · ')],
+    ];
+    var body = summary.map(function (s) { return s[0] + ': ' + s[1]; }).join('\n') + (notes ? '\n\nNotes:\n' + notes : '');
+    var subject = 'Visit request: ' + fmt(date) + ', ' + shooters + ' shooter' + (shooters > 1 ? 's' : '');
+    window.location.href = 'mailto:cavalierclays@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+    var summaryEl = document.getElementById('book-summary');
+    summaryEl.innerHTML = '';
+    summary.forEach(function (s) {
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:2px solid var(--color-divider);font-size:16px';
+      row.innerHTML = '<span style="color:var(--color-neutral-700)">' + s[0] + '</span><span style="font-weight:700;text-align:right"></span>';
+      row.lastElementChild.textContent = s[1];
+      summaryEl.appendChild(row);
+    });
+    form.hidden = true;
+    confirmEl.hidden = false;
+  });
+
+  document.getElementById('book-edit').addEventListener('click', function () {
+    confirmEl.hidden = true;
+    form.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

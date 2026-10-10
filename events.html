@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events &amp; Calendar — Cavalier Clays</title>
+<meta name="description" content="Open shoots, club events and closures at Cavalier Clays. Check the calendar before you drive out.">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/styles.css">
+<style>body{margin:0;background:var(--color-bg)}</style>
+</head>
+<body>
+
+<nav class="nav" style="position:fixed;top:0;left:0;right:0;z-index:50;padding-inline:clamp(20px,5vw,72px);padding-block:14px;background:var(--color-bg);border-bottom:2px solid var(--color-divider);transition:padding .2s ease,box-shadow .2s ease">
+  <a class="nav-brand" href="index.html"><img src="images/logo.png" alt="Cavalier Clays" style="height:64px;width:auto;display:block;transition:height .2s ease"></a>
+  <div class="nav-links">
+    <a href="index.html#course">The course</a>
+    <a href="index.html#first-visit">First visit</a>
+    <a href="groups.html">Lessons &amp; groups</a>
+    <a href="events.html" aria-current="page" style="color:var(--color-accent)">Events</a>
+    <a href="index.html#visit">Visit</a>
+  </div>
+  <a class="nav-phone" href="tel:+18046407191">(804) 640-7191</a>
+  <a class="btn btn-primary" href="book.html" style="white-space:nowrap;flex-shrink:0;text-decoration:none">Book a visit</a>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+<div style="height:94px" aria-hidden="true"></div>
+
+<section style="border-bottom:2px solid var(--color-divider)">
+  <div style="max-width:1200px;margin:0 auto;padding:72px clamp(20px,5vw,72px) 56px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700);display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;background:var(--color-accent)"></span>Events</span>
+      <h1 style="font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-0.03em;margin:0">What's on at the range.</h1>
+    </div>
+    <p style="margin:0;font-size:18px;line-height:1.6;color:var(--color-neutral-800);max-width:48ch">Open shoots, club events and closures. Check the calendar before you drive out, or add it to your own so you never miss a shoot.</p>
+  </div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-bottom:2px solid var(--color-divider)">
+  <div style="padding:36px clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:8px;border-right:2px solid var(--color-divider)"><span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-700)">Weekly open shoot</span><span style="font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:44px;line-height:1;letter-spacing:-0.03em">Thursday</span><span style="font-size:19px;font-weight:700;color:var(--color-accent-700)">3:00pm – sunset</span></div>
+  <div style="padding:36px clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:8px;border-right:2px solid var(--color-divider)"><span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-700)">Weekly open shoot</span><span style="font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:44px;line-height:1;letter-spacing:-0.03em">Sunday</span><span style="font-size:19px;font-weight:700;color:var(--color-accent-700)">11:30am – 3:00pm</span></div>
+  <div style="padding:36px clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:16px;justify-content:space-between;background:var(--color-neutral-100)"><span style="font-size:17px;line-height:1.5">Another day? Book an appointment.</span><a class="btn btn-primary" href="book.html" style="justify-content:flex-start;text-align:left;text-decoration:none">Request a visit →</a></div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:56px clamp(20px,5vw,72px) 88px;box-sizing:border-box">
+  <div style="border:2px solid var(--color-divider);display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;border-bottom:2px solid var(--color-divider)">
+      <div id="cal-modes" style="display:flex"></div>
+      <div style="display:flex;align-items:center;gap:20px;font-size:14px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px;color:var(--color-neutral-700)"><span style="width:10px;height:10px;background:var(--color-accent)"></span>Eastern Time</span><a href="https://calendar.google.com/calendar/render?cid=cavrpc%40gmail.com" target="_blank" rel="noopener">Add to my calendar →</a></div>
+    </div>
+    <div style="background:var(--color-bg);height:680px;overflow:hidden"><iframe id="cal-frame" title="Cavalier Clays events calendar" style="border:0;width:100%;height:100%;display:block" frameborder="0" scrolling="no"></iframe></div>
+  </div>
+</section>
+
+<footer style="border-top:2px solid var(--color-divider);background:var(--color-bg)">
+  <div style="max-width:1200px;margin:0 auto;padding:64px clamp(20px,5vw,72px) 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:48px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;align-items:start">
+      <img src="images/logo.png" alt="Cavalier Clays" style="height:120px;width:auto">
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6"><span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Find us</span><span>14151 Boondock Lane<br>Montpelier, VA 23192</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=14151+Boondock+Ln,+Montpelier,+VA+23192" target="_blank" rel="noopener">Get directions →</a></div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6"><span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Open shoots</span><span>Thu 3:00pm – sunset<br>Sun 11:30am – 3:00pm</span><span style="color:var(--color-neutral-700)">Other times by appointment</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6"><span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Contact</span><a href="tel:+18046407191">(804) 640-7191</a><a href="mailto:cavalierclays@gmail.com">cavalierclays@gmail.com</a><a href="https://www.facebook.com/profile.php?id=61594243824445" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:20px;border-top:2px solid var(--color-divider);font-size:13px;color:var(--color-neutral-700)"><span>A division of Cavalier Rifle &amp; Pistol Club, est. 1937</span><span>© 2026 Cavalier Clays</span></div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script>
+(function () {
+  var modes = [['MONTH', 'Month'], ['WEEK', 'Week'], ['AGENDA', 'List']];
+  var wrap = document.getElementById('cal-modes');
+  var frame = document.getElementById('cal-frame');
+
+  function calSrc(mode) {
+    return 'https://calendar.google.com/calendar/embed?src=cavrpc%40gmail.com&ctz=America%2FNew_York&mode=' + mode +
+      '&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&showNav=1&showDate=1&wkst=1&bgcolor=%23f3f2f2&color=%23ec3013';
+  }
+
+  function render(active) {
+    wrap.innerHTML = '';
+    modes.forEach(function (m) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = m[0] === active ? 'btn btn-primary' : 'btn btn-secondary';
+      btn.style.cssText = 'min-width:110px;justify-content:flex-start;text-align:left;margin-right:-2px';
+      btn.textContent = m[1];
+      btn.addEventListener('click', function () { frame.src = calSrc(m[0]); render(m[0]); });
+      wrap.appendChild(btn);
+    });
+  }
+
+  frame.src = calSrc('MONTH');
+  render('MONTH');
+})();
+</script>
+</body>
+</html>

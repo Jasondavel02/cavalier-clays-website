@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lessons &amp; Groups — Cavalier Clays</title>
+<meta name="description" content="Private lessons, corporate outings, birthday and wedding parties, and gift certificates at Cavalier Clays.">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/styles.css">
+<style>body{margin:0;background:var(--color-bg)}</style>
+</head>
+<body>
+
+<nav class="nav" style="position:fixed;top:0;left:0;right:0;z-index:50;padding-inline:clamp(20px,5vw,72px);padding-block:14px;background:var(--color-bg);border-bottom:2px solid var(--color-divider);transition:padding .2s ease,box-shadow .2s ease">
+  <a class="nav-brand" href="index.html"><img src="images/logo.png" alt="Cavalier Clays" style="height:64px;width:auto;display:block;transition:height .2s ease"></a>
+  <div class="nav-links">
+    <a href="index.html#course">The course</a>
+    <a href="index.html#first-visit">First visit</a>
+    <a href="groups.html" aria-current="page" style="color:var(--color-accent)">Lessons &amp; groups</a>
+    <a href="events.html">Events</a>
+    <a href="index.html#visit">Visit</a>
+  </div>
+  <a class="nav-phone" href="tel:+18046407191">(804) 640-7191</a>
+  <a class="btn btn-primary" href="book.html" style="white-space:nowrap;flex-shrink:0;text-decoration:none">Book a visit</a>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+<div style="height:94px" aria-hidden="true"></div>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border-bottom:2px solid var(--color-divider)">
+  <div style="padding:80px clamp(20px,5vw,72px) 64px;display:flex;flex-direction:column;gap:20px;justify-content:flex-end;border-right:2px solid var(--color-divider)">
+    <span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700);display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;background:var(--color-accent)"></span>Lessons &amp; groups</span>
+    <h1 style="font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-0.03em;margin:0">Lessons, outings and celebrations.</h1>
+    <p style="margin:0;font-size:18px;line-height:1.6;color:var(--color-neutral-800);max-width:48ch">One-on-one coaching before hunting season, or a day on the course for your team, birthday or wedding party. Tell us what you have in mind.</p>
+  </div>
+  <div style="min-height:460px;position:relative"><img class="img-cover" src="images/clubhouse-lake.jpg" alt="Clubhouse by the lake" style="position:absolute;inset:0"></div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-bottom:2px solid var(--color-divider)">
+  <div style="padding:36px clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:10px;border-right:2px solid var(--color-divider)"><span style="font-weight:700;color:var(--color-accent)">01</span><h2 style="font-size:22px;margin:0">Private lessons</h2><p style="margin:0;font-size:15.5px;line-height:1.6;color:var(--color-neutral-800)">One-on-one coaching for first-timers, or to sharpen up before the season.</p></div>
+  <div style="padding:36px clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:10px;border-right:2px solid var(--color-divider)"><span style="font-weight:700;color:var(--color-accent)">02</span><h2 style="font-size:22px;margin:0">Corporate &amp; team</h2><p style="margin:0;font-size:15.5px;line-height:1.6;color:var(--color-neutral-800)">A friendly competition by the lake. Squads, scoring and a winner.</p></div>
+  <div style="padding:36px clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:10px;border-right:2px solid var(--color-divider)"><span style="font-weight:700;color:var(--color-accent)">03</span><h2 style="font-size:22px;margin:0">Parties</h2><p style="margin:0;font-size:15.5px;line-height:1.6;color:var(--color-neutral-800)">Birthdays, bachelor parties and wedding weekends.</p></div>
+  <div style="padding:36px clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;color:var(--color-accent)">04</span><h2 style="font-size:22px;margin:0">Gift certificates</h2><p style="margin:0;font-size:15.5px;line-height:1.6;color:var(--color-neutral-800)">A round or a lesson for the shooter in your life.</p></div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+  <div style="padding:56px clamp(20px,5vw,72px) 72px;border-right:2px solid var(--color-divider)">
+
+    <form id="grp-form" style="display:flex;flex-direction:column;gap:28px">
+      <h2 style="font-size:36px;letter-spacing:-0.02em;margin:0">Send an inquiry</h2>
+      <div class="field"><label id="gq-type-label">What are you planning?</label>
+        <div role="radiogroup" aria-labelledby="gq-type-label" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:2px solid var(--color-divider)" id="gq-types"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+        <div class="field"><label for="gq-size">Group size</label><input class="input" id="gq-size" type="number" min="1" placeholder="e.g. 12"></div>
+        <div class="field"><label for="gq-dates">Preferred dates</label><input class="input" id="gq-dates" placeholder="e.g. a Saturday in May"></div>
+      </div>
+      <div class="field"><label for="gq-name">Name</label><input class="input" id="gq-name" placeholder="First and last name"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+        <div class="field"><label for="gq-email">Email</label><input class="input" id="gq-email" type="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="gq-phone">Phone</label><input class="input" id="gq-phone" type="tel" placeholder="(804) 555-0123"></div>
+      </div>
+      <div class="field"><label for="gq-msg">Tell us more</label><textarea class="input" id="gq-msg" rows="4" placeholder="Skill level, the occasion, anything special…"></textarea></div>
+      <p id="gq-error" role="alert" hidden style="margin:0;padding:12px 16px;border:2px solid var(--color-accent);color:var(--color-accent-800);font-size:15px"></p>
+      <button type="submit" class="btn btn-primary btn-block" style="justify-content:flex-start;text-align:left;min-height:52px;font-size:17px">Send inquiry →</button>
+    </form>
+
+    <div id="grp-confirm" hidden style="display:flex;flex-direction:column;gap:20px">
+      <span style="width:48px;height:48px;background:var(--color-accent);display:grid;place-items:center;color:var(--color-bg);font-size:26px;font-weight:700">✓</span>
+      <h2 style="font-size:40px;line-height:1.05;letter-spacing:-0.02em;margin:0">Inquiry ready to send.</h2>
+      <p style="margin:0;font-size:17px;line-height:1.6;color:var(--color-neutral-800);max-width:48ch">Your email app should have opened with the details filled in. Send it and we'll be in touch to plan the day.</p>
+      <p style="margin:0;font-size:15px">Email app didn't open? Write to <a href="mailto:cavalierclays@gmail.com">cavalierclays@gmail.com</a> or call <a href="tel:+18046407191">(804) 640-7191</a>.</p>
+      <button type="button" class="btn btn-secondary" id="grp-edit" style="align-self:flex-start;justify-content:flex-start;text-align:left">Edit inquiry</button>
+    </div>
+  </div>
+
+  <aside style="padding:56px clamp(20px,5vw,72px) 72px;display:flex;flex-direction:column;gap:32px">
+    <div style="aspect-ratio:4/3;position:relative"><img class="img-cover" src="images/hero-shooters.jpg" alt="Group on the course" style="position:absolute;inset:0"></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Good to know</span>
+      <div style="border-top:2px solid var(--color-divider);font-size:16px;line-height:1.5">
+        <div style="padding:12px 0;border-bottom:2px solid var(--color-divider)">No experience needed. We'll cover the safety briefing.</div>
+        <div style="padding:12px 0;border-bottom:2px solid var(--color-divider)">Covered stations, so a little rain won't stop you.</div>
+        <div style="padding:12px 0;border-bottom:2px solid var(--color-divider)">Clubhouse on the lake for gathering before and after.</div>
+      </div>
+    </div>
+    <div style="background:var(--color-neutral-100);padding:28px;display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:22px">Rather talk?</span>
+      <a href="tel:+18046407191" style="font-size:20px;font-weight:700">(804) 640-7191</a>
+      <a href="mailto:cavalierclays@gmail.com">cavalierclays@gmail.com</a>
+    </div>
+  </aside>
+</section>
+
+<footer style="border-top:2px solid var(--color-divider);background:var(--color-bg)">
+  <div style="max-width:1200px;margin:0 auto;padding:64px clamp(20px,5vw,72px) 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:48px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;align-items:start">
+      <img src="images/logo.png" alt="Cavalier Clays" style="height:120px;width:auto">
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6"><span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Find us</span><span>14151 Boondock Lane<br>Montpelier, VA 23192</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=14151+Boondock+Ln,+Montpelier,+VA+23192" target="_blank" rel="noopener">Get directions →</a></div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6"><span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Open shoots</span><span>Thu 3:00pm – sunset<br>Sun 11:30am – 3:00pm</span><span style="color:var(--color-neutral-700)">Other times by appointment</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6"><span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Contact</span><a href="tel:+18046407191">(804) 640-7191</a><a href="mailto:cavalierclays@gmail.com">cavalierclays@gmail.com</a><a href="https://www.facebook.com/profile.php?id=61594243824445" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:20px;border-top:2px solid var(--color-divider);font-size:13px;color:var(--color-neutral-700)"><span>A division of Cavalier Rifle &amp; Pistol Club, est. 1937</span><span>© 2026 Cavalier Clays</span></div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script>
+(function () {
+  var types = ['Private lesson', 'Corporate / team outing', 'Birthday', 'Wedding party', 'Gift certificate', 'Something else'];
+  var typeWrap = document.getElementById('gq-types');
+  var selectedType = types[0];
+
+  function renderTypes() {
+    typeWrap.innerHTML = '';
+    types.forEach(function (t) {
+      var label = document.createElement('label');
+      label.className = 'radio';
+      label.style.cssText = 'padding:12px 0;border-bottom:2px solid var(--color-divider)';
+      var input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'type';
+      input.value = t;
+      input.checked = t === selectedType;
+      input.addEventListener('change', function () { selectedType = t; });
+      var dot = document.createElement('span');
+      dot.className = 'dot';
+      label.appendChild(input);
+      label.appendChild(dot);
+      label.appendChild(document.createTextNode(t));
+      typeWrap.appendChild(label);
+    });
+  }
+  renderTypes();
+
+  var form = document.getElementById('grp-form');
+  var confirmEl = document.getElementById('grp-confirm');
+  var errorEl = document.getElementById('gq-error');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var size = document.getElementById('gq-size').value.trim();
+    var dates = document.getElementById('gq-dates').value.trim();
+    var name = document.getElementById('gq-name').value.trim();
+    var email = document.getElementById('gq-email').value.trim();
+    var phone = document.getElementById('gq-phone').value.trim();
+    var msg = document.getElementById('gq-msg').value.trim();
+
+    if (!name) { errorEl.textContent = 'Add your name.'; errorEl.hidden = false; return; }
+    if (!email && !phone) { errorEl.textContent = 'Add an email or phone number so we can reply.'; errorEl.hidden = false; return; }
+    errorEl.hidden = true;
+
+    var lines = [['Type', selectedType], ['Group size', size || '—'], ['Preferred dates', dates || '—'], ['Name', name], ['Email', email || '—'], ['Phone', phone || '—']];
+    var body = lines.map(function (l) { return l[0] + ': ' + l[1]; }).join('\n') + (msg ? '\n\n' + msg : '');
+    window.location.href = 'mailto:cavalierclays@gmail.com?subject=' + encodeURIComponent('Inquiry: ' + selectedType) + '&body=' + encodeURIComponent(body);
+
+    form.hidden = true;
+    confirmEl.hidden = false;
+  });
+
+  document.getElementById('grp-edit').addEventListener('click', function () {
+    confirmEl.hidden = true;
+    form.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
